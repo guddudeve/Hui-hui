@@ -1,0 +1,42 @@
+{
+  "$schema": "delta.page/1",
+  "id": "dashboard",
+  "version": "1.0.0",
+  "title": "Dashboard",
+  "runtime": ">=1.0.0 <2.0.0",
+  "permissions": ["dashboard.read"],
+  "layout": {
+    "type": "grid",
+    "columns": 4,
+    "mobileColumns": 1,
+    "gap": "gap-4",
+    "rowUnitPx": 112,
+    "dense": true
+  },
+  "regions": [
+    {
+      "id": "board",
+      "widgets": [
+        { "id": "w-greeting", "type": "greeting" },
+        { "id": "w-live", "type": "liveStatus" },
+        { "id": "w-kpis", "type": "kpiRow" },
+        { "id": "w-hero", "type": "heroChart" },
+        { "id": "w-gauge", "type": "radialGauge" },
+        { "id": "w-insight", "type": "aiInsight" },
+        { "id": "w-usage", "type": "usageBars" },
+        { "id": "w-active", "type": "activeDays" },
+        { "id": "w-exam", "type": "examDetails" },
+        { "id": "w-nextclass", "type": "nextClass" },
+        { "id": "w-streak", "type": "streak" },
+        { "id": "w-goal", "type": "dailyGoal" },
+        { "id": "w-rings", "type": "subjectRings" },
+        { "id": "w-tests", "type": "testDue" },
+        { "id": "w-notes", "type": "quickNotes" },
+        { "id": "w-activity", "type": "recentActivity" },
+        { "id": "w-personal-best", "type": "personalBest" },
+        { "id": "w-focus", "type": "focusTimer" },
+        { "id": "w-heatmap", "type": "heatmap" }
+      ]
+    }
+  ]
+}

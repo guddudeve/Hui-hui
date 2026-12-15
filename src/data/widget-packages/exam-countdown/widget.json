@@ -1,0 +1,12 @@
+{
+	"id": "exam-countdown",
+	"type": "examCountdown",
+	"package": "delta.widgets.custom",
+	"version": "1.0.0",
+	"data": {
+		"exam": "JEE Main",
+		"days": "84",
+		"date": "Jan 24",
+		"phase": "Revision sprint · Full mocks weekly"
+	}
+}

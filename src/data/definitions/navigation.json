@@ -1,0 +1,97 @@
+{
+  "$schema": "delta.navigation/1",
+  "groups": [
+    { "id": "primary", "label": "Primary" },
+    { "id": "workspace", "label": "Workspace" },
+    { "id": "account", "label": "Account" }
+  ],
+  "destinations": [
+    {
+      "id": "home",
+      "label": "Home",
+      "icon": "House",
+      "route": "/",
+      "group": "primary",
+      "shortcut": "1",
+      "description": "Your bento command center"
+    },
+    {
+      "id": "learning",
+      "label": "Learning",
+      "icon": "GraduationCap",
+      "route": "/learning",
+      "group": "primary",
+      "shortcut": "2",
+      "description": "Lectures, live classes and the lecture player"
+    },
+    {
+      "id": "tests",
+      "label": "Tests",
+      "icon": "ClipboardList",
+      "route": "/tests",
+      "group": "primary",
+      "shortcut": "3",
+      "description": "Mock tests and attempt history"
+    },
+    {
+      "id": "notes",
+      "label": "Notes",
+      "icon": "NotebookPen",
+      "route": "/notes",
+      "group": "primary",
+      "shortcut": "4",
+      "description": "Your notes and revision material"
+    },
+    {
+      "id": "focus",
+      "label": "Focus",
+      "icon": "Timer",
+      "route": "/focus",
+      "group": "primary",
+      "shortcut": "5",
+      "description": "Focus sessions, breaks and history"
+    },
+    {
+      "id": "analytics",
+      "label": "Analytics",
+      "icon": "ChartLine",
+      "route": "/analytics",
+      "group": "primary",
+      "shortcut": "6",
+      "description": "Study analytics and trends"
+    },
+    {
+      "id": "syllabus",
+      "label": "Syllabus",
+      "icon": "ListChecks",
+      "route": "/syllabus",
+      "group": "workspace",
+      "description": "Subject and chapter completion"
+    },
+    {
+      "id": "doubts",
+      "label": "Doubts",
+      "icon": "MessagesSquare",
+      "route": "/doubts",
+      "group": "workspace",
+      "description": "Ask and resolve doubts"
+    },
+    {
+      "id": "playground",
+      "label": "Playground",
+      "icon": "FlaskConical",
+      "route": "/playground",
+      "group": "workspace",
+      "description": "Compose your dashboard"
+    },
+    {
+      "id": "profile",
+      "label": "Profile",
+      "icon": "UserRound",
+      "route": "/profile",
+      "group": "account",
+      "shortcut": "P",
+      "description": "Profile, settings and packages"
+    }
+  ]
+}

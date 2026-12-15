@@ -1,0 +1,15 @@
+<!--
+  quote-card — HTML template widget package (delta.widgets.custom).
+  Data context comes from widget.json `data`; every placeholder is substituted
+  with an HTML-escaped value and the whole fragment passes the platform
+  allowlist sanitizer before render. Styles live in widget.css, scoped under
+  .dhw-quote-card at load.
+-->
+<figure class="qc-root">
+        <div class="qc__top">
+                <span class="qc__tag">{{tag}}</span>
+                <span class="qc__mark" aria-hidden="true">“</span>
+        </div>
+        <blockquote class="qc__quote">{{quote}}</blockquote>
+        <figcaption class="qc__author">— {{author}}</figcaption>
+</figure>

@@ -1,0 +1,8 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Maskable icon: full-bleed black square with the Delta mark inside the safe zone (80%) -->
+  <rect width="512" height="512" fill="#050505"/>
+  <g transform="translate(256 256)">
+    <path d="M -92 -104 L 92 -104 L 0 104 Z" fill="none" stroke="#ffffff" stroke-width="34" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="17" fill="#ffffff"/>
+  </g>
+</svg>

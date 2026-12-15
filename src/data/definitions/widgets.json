@@ -1,0 +1,255 @@
+{
+  "$schema": "delta.widgets/1",
+  "widgets": [
+    {
+      "type": "greeting",
+      "package": "delta.widgets.identity",
+      "name": "Greeting & Date",
+      "description": "Time-of-day greeting with the live date strip.",
+      "version": "1.1.0",
+      "span": "half",
+      "mobileMinH": 96,
+      "category": "identity"
+    },
+    {
+      "type": "liveStatus",
+      "package": "delta.widgets.identity",
+      "name": "Live Status",
+      "description": "Live class indicator and viewer count.",
+      "version": "1.1.0",
+      "span": "half",
+      "mobileMinH": 96,
+      "category": "identity"
+    },
+    {
+      "type": "kpiRow",
+      "package": "delta.widgets.identity",
+      "name": "KPI Band — period deltas",
+      "description": "Study time, active days, average score and tests with deltas.",
+      "version": "1.1.0",
+      "span": "full",
+      "mobileMinH": 200,
+      "category": "identity"
+    },
+    {
+      "type": "heroChart",
+      "package": "delta.widgets.performance",
+      "name": "Hero Chart — study time",
+      "description": "The 30-day study-time area chart with hover readouts.",
+      "version": "1.2.0",
+      "span": "hero",
+      "mobileMinH": 300,
+      "category": "performance"
+    },
+    {
+      "type": "radialGauge",
+      "package": "delta.widgets.performance",
+      "name": "Monthly Goal Gauge",
+      "description": "Segmented progress ring toward the monthly study-hours goal.",
+      "version": "1.2.0",
+      "span": "half-3r",
+      "mobileMinH": 320,
+      "category": "performance"
+    },
+    {
+      "type": "accuracyTrend",
+      "package": "delta.widgets.performance",
+      "name": "Accuracy Trend — last 8 tests",
+      "description": "Accuracy line over the last eight graded attempts.",
+      "version": "1.2.0",
+      "span": "half-2r",
+      "mobileMinH": 200,
+      "category": "performance"
+    },
+    {
+      "type": "momentum",
+      "package": "delta.widgets.performance",
+      "name": "Momentum — you vs last week",
+      "description": "This week's totals against the previous week.",
+      "version": "1.2.0",
+      "span": "half-2r",
+      "mobileMinH": 220,
+      "category": "performance"
+    },
+    {
+      "type": "aiInsight",
+      "package": "delta.widgets.insight",
+      "name": "AI Insights",
+      "description": "Scannable generated insights with trend indicators.",
+      "version": "1.0.2",
+      "span": "half-2r",
+      "mobileMinH": 200,
+      "category": "insight"
+    },
+    {
+      "type": "usageBars",
+      "package": "delta.widgets.insight",
+      "name": "Goal Usage — 30 days",
+      "description": "Daily goal usage as restrained bars.",
+      "version": "1.0.2",
+      "span": "third-2r",
+      "mobileMinH": 150,
+      "category": "insight"
+    },
+    {
+      "type": "activeDays",
+      "package": "delta.widgets.insight",
+      "name": "Active Days Waveform",
+      "description": "Active-day cadence over the current window.",
+      "version": "1.0.2",
+      "span": "third-2r",
+      "mobileMinH": 160,
+      "category": "insight"
+    },
+    {
+      "type": "examDetails",
+      "package": "delta.widgets.planning",
+      "name": "Exam Day Details",
+      "description": "Target exam date ledger with the countdown.",
+      "version": "1.1.0",
+      "span": "third-2r",
+      "mobileMinH": 220,
+      "category": "planning"
+    },
+    {
+      "type": "nextClass",
+      "package": "delta.widgets.planning",
+      "name": "Next Class",
+      "description": "The next scheduled class with a jump-in affordance.",
+      "version": "1.1.0",
+      "span": "half-2r",
+      "mobileMinH": 180,
+      "category": "planning"
+    },
+    {
+      "type": "streak",
+      "package": "delta.widgets.planning",
+      "name": "Streak Tracker",
+      "description": "Current study streak with the live pulse dot.",
+      "version": "1.1.0",
+      "span": "third-2r",
+      "mobileMinH": 150,
+      "category": "planning"
+    },
+    {
+      "type": "dailyGoal",
+      "package": "delta.widgets.planning",
+      "name": "Daily Goal",
+      "description": "Today's study-hours ring and remaining budget.",
+      "version": "1.1.0",
+      "span": "third-2r",
+      "mobileMinH": 240,
+      "category": "planning"
+    },
+    {
+      "type": "subjectRings",
+      "package": "delta.widgets.planning",
+      "name": "Subject Progress",
+      "description": "Per-subject completion rings.",
+      "version": "1.1.0",
+      "span": "half-2r",
+      "mobileMinH": 200,
+      "category": "planning"
+    },
+    {
+      "type": "testDue",
+      "package": "delta.widgets.planning",
+      "name": "Tests Due",
+      "description": "Nearest test deadlines with urgency hints.",
+      "version": "1.1.0",
+      "span": "third-2r",
+      "mobileMinH": 200,
+      "category": "planning"
+    },
+    {
+      "type": "customCountdown",
+      "package": "delta.widgets.planning",
+      "name": "Custom Countdown",
+      "description": "A user-defined countdown to any milestone.",
+      "version": "1.1.0",
+      "span": "third-2r",
+      "mobileMinH": 220,
+      "category": "planning"
+    },
+    {
+      "type": "quickNotes",
+      "package": "delta.widgets.library",
+      "name": "Quick Notes",
+      "description": "Recent notes and the scratch pad.",
+      "version": "1.0.0",
+      "span": "third-2r",
+      "mobileMinH": 200,
+      "category": "library"
+    },
+    {
+      "type": "recentActivity",
+      "package": "delta.widgets.library",
+      "name": "Recent Activity",
+      "description": "The latest study events feed.",
+      "version": "1.0.0",
+      "span": "third-2r",
+      "mobileMinH": 200,
+      "category": "library"
+    },
+    {
+      "type": "personalBest",
+      "package": "delta.widgets.library",
+      "name": "Personal Best",
+      "description": "Your best scores and records — you vs you.",
+      "version": "1.0.0",
+      "span": "half-2r",
+      "mobileMinH": 200,
+      "category": "library"
+    },
+    {
+      "type": "focusTimer",
+      "package": "delta.widgets.focus",
+      "name": "Focus Timer",
+      "description": "The pomodoro ring with quick length presets.",
+      "version": "1.0.1",
+      "span": "half-2r",
+      "mobileMinH": 232,
+      "category": "focus"
+    },
+    {
+      "type": "heatmap",
+      "package": "delta.widgets.consistency",
+      "name": "Study Consistency",
+      "description": "The 15-week study heatmap.",
+      "version": "1.0.0",
+      "span": "half-2r",
+      "mobileMinH": 240,
+      "category": "consistency"
+    },
+    {
+      "type": "quoteCard",
+      "package": "delta.widgets.custom",
+      "name": "Quote Card",
+      "description": "Curated study quote from a sanitized HTML template package.",
+      "version": "1.0.0",
+      "span": "third-2r",
+      "mobileMinH": 150,
+      "category": "insight"
+    },
+    {
+      "type": "examCountdown",
+      "package": "delta.widgets.custom",
+      "name": "Exam Countdown",
+      "description": "Days-to-exam emphasis card from a sanitized HTML template package.",
+      "version": "1.0.0",
+      "span": "third-2r",
+      "mobileMinH": 150,
+      "category": "planning"
+    },
+    {
+      "type": "studyTip",
+      "package": "delta.widgets.custom",
+      "name": "Study Tip",
+      "description": "A curated study-technique card from a sanitized HTML template package.",
+      "version": "1.0.0",
+      "span": "third-2r",
+      "mobileMinH": 150,
+      "category": "insight"
+    }
+  ]
+}

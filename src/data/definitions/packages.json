@@ -1,0 +1,151 @@
+{
+  "$schema": "delta.packages/1",
+  "packages": [
+    {
+      "id": "delta.core",
+      "name": "Delta Core Runtime",
+      "description": "The runtime itself: registries, engines, event bus and design tokens. Required by every other package.",
+      "category": "runtime",
+      "version": "1.0.0",
+      "latest": "1.0.0",
+      "runtime": ">=1.0.0 <2.0.0",
+      "dependencies": {},
+      "permissions": ["runtime.read"],
+      "locked": true,
+      "releaseNotes": "Initial modular runtime."
+    },
+    {
+      "id": "delta.themes.mono",
+      "name": "Monochrome Design System",
+      "description": "The signature black/white monochrome theme — tokens, glass surfaces and typography.",
+      "category": "themes",
+      "version": "1.0.0",
+      "latest": "1.0.0",
+      "runtime": ">=1.0.0 <2.0.0",
+      "dependencies": { "delta.core": "^1.0.0" },
+      "permissions": ["runtime.read"],
+      "locked": true,
+      "releaseNotes": "Signature monochrome tokens."
+    },
+    {
+      "id": "delta.widgets.identity",
+      "name": "Identity Widgets",
+      "description": "Greeting, live status and the KPI band — the dashboard's identity strip.",
+      "category": "widgets",
+      "version": "1.1.0",
+      "latest": "1.1.0",
+      "runtime": ">=1.0.0 <2.0.0",
+      "dependencies": { "delta.core": "^1.0.0" },
+      "permissions": ["dashboard.read", "schedule.read", "analytics.read"],
+      "releaseNotes": "Greeting, live status, KPI band."
+    },
+    {
+      "id": "delta.widgets.performance",
+      "name": "Performance Widgets",
+      "description": "Hero chart, monthly goal gauge, accuracy trend and momentum.",
+      "category": "widgets",
+      "version": "1.2.0",
+      "latest": "1.3.0",
+      "runtime": ">=1.0.0 <2.0.0",
+      "dependencies": { "delta.core": "^1.0.0", "delta.themes.mono": "^1.0.0" },
+      "permissions": ["dashboard.read", "analytics.read"],
+      "releaseNotes": "1.3.0 — finer chart grids and softer gradient fills."
+    },
+    {
+      "id": "delta.widgets.insight",
+      "name": "Insight Widgets",
+      "description": "AI insights, goal usage bars and the active-days waveform.",
+      "category": "widgets",
+      "version": "1.0.2",
+      "latest": "1.0.2",
+      "runtime": ">=1.0.0 <2.0.0",
+      "dependencies": { "delta.core": "^1.0.0" },
+      "permissions": ["dashboard.read", "analytics.read"],
+      "releaseNotes": "Scannable insight cards."
+    },
+    {
+      "id": "delta.widgets.planning",
+      "name": "Planning Widgets",
+      "description": "Exam ledger, next class, streak, daily goal, subject rings, tests due and countdown.",
+      "category": "widgets",
+      "version": "1.1.0",
+      "latest": "1.1.0",
+      "runtime": ">=1.0.0 <2.0.0",
+      "dependencies": { "delta.core": "^1.0.0" },
+      "permissions": ["dashboard.read", "schedule.read"],
+      "releaseNotes": "Seven planning tiles."
+    },
+    {
+      "id": "delta.widgets.library",
+      "name": "Library Widgets",
+      "description": "Quick notes, recent activity and personal bests.",
+      "category": "widgets",
+      "version": "1.0.0",
+      "latest": "1.0.0",
+      "runtime": ">=1.0.0 <2.0.0",
+      "dependencies": { "delta.core": "^1.0.0" },
+      "permissions": ["dashboard.read", "notes.read"],
+      "releaseNotes": "Library band trio."
+    },
+    {
+      "id": "delta.widgets.focus",
+      "name": "Focus Timer Widget",
+      "description": "The dashboard pomodoro tile.",
+      "category": "widgets",
+      "version": "1.0.1",
+      "latest": "1.0.1",
+      "runtime": ">=1.0.0 <2.0.0",
+      "dependencies": { "delta.core": "^1.0.0" },
+      "permissions": ["dashboard.read", "focus.write"],
+      "releaseNotes": "Ring + presets."
+    },
+    {
+      "id": "delta.widgets.consistency",
+      "name": "Consistency Widgets",
+      "description": "The 15-week study heatmap.",
+      "category": "widgets",
+      "version": "1.0.0",
+      "latest": "1.0.0",
+      "runtime": ">=1.0.0 <2.0.0",
+      "dependencies": { "delta.core": "^1.0.0" },
+      "permissions": ["dashboard.read", "analytics.read"],
+      "releaseNotes": "Heatmap finale."
+    },
+    {
+      "id": "delta.learning",
+      "name": "Learning",
+      "description": "The /learning section: library lecture browser, live classroom, lecture player, bookmarks and per-lecture notes.",
+      "category": "sections",
+      "version": "1.0.0",
+      "latest": "1.1.0",
+      "runtime": ">=1.0.0 <2.0.0",
+      "dependencies": { "delta.core": "^1.0.0", "delta.themes.mono": "^1.0.0" },
+      "permissions": ["player.command", "bookmarks.write", "notes.write"],
+      "releaseNotes": "1.1.0 — integrated lecture player, bookmarks, notes and continue watching."
+    },
+    {
+      "id": "delta.focus",
+      "name": "Focus Studio",
+      "description": "The /focus section: focus/break cycles, mode presets, session history and statistics.",
+      "category": "sections",
+      "version": "1.0.0",
+      "latest": "1.0.0",
+      "runtime": ">=1.0.0 <2.0.0",
+      "dependencies": { "delta.core": "^1.0.0" },
+      "permissions": ["focus.write"],
+      "releaseNotes": "Modes, breaks, history, stats."
+    },
+    {
+      "id": "delta.widgets.custom",
+      "name": "Custom HTML Widgets",
+      "description": "Declarative HTML template widgets — sanitized markup, namespaced styles, zero executable code.",
+      "category": "widgets",
+      "version": "1.0.0",
+      "latest": "1.0.0",
+      "runtime": ">=1.0.0 <2.0.0",
+      "dependencies": { "delta.core": "^1.0.0" },
+      "permissions": ["dashboard.read"],
+      "releaseNotes": "Quote Card and Exam Countdown templates."
+    }
+  ]
+}

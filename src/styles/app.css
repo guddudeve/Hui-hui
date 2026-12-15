@@ -1,0 +1,424 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-cream: var(--cream);
+  --color-cream-foreground: var(--cream-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 16px);
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.85rem;
+
+  /* Deep ink ground — monochrome */
+  --background: oklch(0.115 0 0);
+  --foreground: oklch(0.97 0 0);
+
+  /* Layered surfaces */
+  --card: oklch(0.175 0 0);
+  --card-foreground: oklch(0.97 0 0);
+  --popover: oklch(0.2 0 0);
+  --popover-foreground: oklch(0.97 0 0);
+
+  /* Monochrome signal accent — white */
+  --primary: oklch(1 0 0);
+  --primary-foreground: oklch(0.083 0 0);
+
+  --secondary: oklch(0.23 0 0);
+  --secondary-foreground: oklch(0.95 0 0);
+  --muted: oklch(0.215 0 0);
+  --muted-foreground: oklch(0.72 0 0);
+  --accent: oklch(0.26 0 0);
+  --accent-foreground: oklch(0.97 0 0);
+
+  /* Semantic colors */
+  --destructive: oklch(0.65 0.2 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --success: oklch(0.75 0.15 160);
+  --warning: oklch(0.8 0.14 80);
+
+  /* Highlight surface (active / featured) */
+  --cream: oklch(1 0 0);
+  --cream-foreground: oklch(0.083 0 0);
+
+  /* Accent tint layer (Settings → Appearance). The core default is mono (white). */
+  --tint-signal: oklch(1 0 0);
+  --tint-signal-foreground: oklch(0.083 0 0);
+  --tint-wash: oklch(1 0 0 / 6%);
+  --tint-ring: oklch(1 0 0 / 75%);
+
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(1 0 0);
+
+  /* Chart palette — monochrome ladder */
+  --chart-1: oklch(0.95 0 0);
+  --chart-2: oklch(0.8 0 0);
+  --chart-3: oklch(0.65 0 0);
+  --chart-4: oklch(0.5 0 0);
+  --chart-5: oklch(0.35 0 0);
+}
+
+/* Accent tint presets — flat overrides, out-specifying :root's defaults.
+   IDs mirror src/lib/theme/accents.ts exactly; the values are the catalog
+   swatches decomposed into the four signal variables. "mono" needs no block
+   (the :root defaults ARE mono). */
+html[data-tint='mono'] {
+  --tint-signal: oklch(1 0 0);
+  --tint-signal-foreground: oklch(0.083 0 0);
+  --tint-wash: oklch(1 0 0 / 6%);
+  --tint-ring: oklch(1 0 0 / 75%);
+}
+html[data-tint='amber'] {
+  --tint-signal: oklch(0.86 0.13 85);
+  --tint-signal-foreground: oklch(0.14 0.02 85);
+  --tint-wash: oklch(0.75 0.13 85 / 9%);
+  --tint-ring: oklch(0.8 0.12 85 / 75%);
+}
+html[data-tint='rose'] {
+  --tint-signal: oklch(0.83 0.14 15);
+  --tint-signal-foreground: oklch(0.14 0.02 15);
+  --tint-wash: oklch(0.72 0.14 15 / 9%);
+  --tint-ring: oklch(0.78 0.13 15 / 75%);
+}
+html[data-tint='emerald'] {
+  --tint-signal: oklch(0.82 0.12 155);
+  --tint-signal-foreground: oklch(0.13 0.02 155);
+  --tint-wash: oklch(0.7 0.12 155 / 9%);
+  --tint-ring: oklch(0.78 0.11 155 / 75%);
+}
+html[data-tint='violet'] {
+  --tint-signal: oklch(0.67 0.18 274);
+  --tint-signal-foreground: oklch(0.99 0.004 265);
+  --tint-wash: oklch(0.62 0.18 274 / 14%);
+  --tint-ring: oklch(0.68 0.18 274 / 80%);
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/40;
+  }
+  html {
+    @apply font-sans;
+    background-color: var(--background);
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    overflow: hidden;
+  }
+  /* Monochrome selection — inverted, like the accent system */
+  ::selection {
+    background: var(--tint-signal);
+    color: var(--tint-signal-foreground);
+  }
+  kbd {
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  /* Crisper keyboard focus without disturbing mouse users — the ring rides
+     the accent tint layer (mono default = the historical white). */
+  :focus-visible {
+    outline: 2px solid var(--tint-ring);
+    outline-offset: 2px;
+  }
+  /* Skip link — the first tab stop. Invisible until focused, then a high-
+     contrast landing strip at the very top of the frame (a11y: keyboard users
+     can jump the nav chrome straight into <main id="main">). */
+  .skip-link {
+    position: fixed;
+    top: 0.5rem;
+    left: 50%;
+    z-index: 100;
+    transform: translate(-50%, calc(-100% - 1rem));
+    background: var(--tint-signal);
+    color: var(--tint-signal-foreground);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    transition: transform 0.15s ease;
+  }
+  .skip-link:focus-visible {
+    transform: translate(-50%, 0);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  /* Glassmorphic dark surface — BORDERLESS (user request: no border color on
+     widget cards). Surfaces are defined by fill + blur + elevation alone, so
+     the fill mix was raised slightly (72→78 / 88→92) to keep cards reading
+     as distinct slabs against the inset panel without any hairline. */
+  .glass {
+    background: color-mix(in oklch, var(--card) 88%, transparent);
+    backdrop-filter: blur(20px) saturate(1.1);
+    -webkit-backdrop-filter: blur(20px) saturate(1.1);
+  }
+  .glass-strong {
+    background: color-mix(in oklch, var(--card) 96%, transparent);
+    backdrop-filter: blur(28px) saturate(1.2);
+    -webkit-backdrop-filter: blur(28px) saturate(1.2);
+  }
+
+  /* Soft diffused elevation + specular top edge — the 1px inset light line
+     along every elevated surface's top edge is the quiet depth cue of premium
+     dark UIs (read: Linear / macOS dark). It replaces a border entirely, so
+     cards stay borderless while regaining a crisp lit-from-above definition. */
+  .elev-1 {
+    box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.05), 0 1px 2px oklch(0 0 0 / 0.2), 0 8px 24px -12px oklch(0 0 0 / 0.5);
+  }
+  .elev-2 {
+    box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.06), 0 2px 6px oklch(0 0 0 / 0.25), 0 18px 48px -16px oklch(0 0 0 / 0.6);
+  }
+  .elev-3 {
+    box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.07), 0 4px 12px oklch(0 0 0 / 0.3), 0 36px 80px -20px oklch(0 0 0 / 0.7);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Lecture thumbnails — neutral grey surface */
+  .thumb-surface {
+    background: linear-gradient(135deg, oklch(0.22 0 0), oklch(0.14 0 0));
+  }
+
+  /* Dot grid alignment aid */
+  .dot-grid {
+    background-image: radial-gradient(circle, oklch(1 0 0 / 0.06) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* Ambient page glow — neutral */
+  .ambient {
+    background: var(--background);
+  }
+
+  /* Fine film-grain texture overlay (pure CSS, pointer-transparent).
+     NOTE: no `position: relative` here — the only user is the app shell root,
+     which is already `fixed` (a containing block). A relative position on that
+     root defeats `inset-0` when this rule lands after `.fixed` in the compiled
+     utilities layer and collapses the shell to height 0. */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.028;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 140px 140px;
+    z-index: 1;
+  }
+
+  /* Gentle lift for interactive cards (borderless — fill/shadow lift only) */
+  .card-hover {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 6px oklch(0 0 0 / 0.25), 0 18px 48px -16px oklch(0 0 0 / 0.6);
+  }
+
+  /* Thin custom scrollbar. `.scroll-area` is the legacy alias used by ~24 inner
+     scroll containers across the pages — it MUST stay defined or those fall
+     back to chunky default browser scrollbars. */
+  .scroll-thin,
+  .scroll-area {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(1 0 0 / 0.16) transparent;
+  }
+  .scroll-thin::-webkit-scrollbar,
+  .scroll-area::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb,
+  .scroll-area::-webkit-scrollbar-thumb {
+    background: oklch(1 0 0 / 0.16);
+    border-radius: 999px;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb:hover,
+  .scroll-area::-webkit-scrollbar-thumb:hover {
+    background: oklch(1 0 0 / 0.28);
+  }
+  .scroll-none {
+    scrollbar-width: none;
+  }
+  .scroll-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Section snap container */
+  .snap-y-section {
+    scroll-snap-type: y mandatory;
+  }
+  .snap-section {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 oklch(1 0 0 / 0.45); }
+  70% { box-shadow: 0 0 0 8px oklch(1 0 0 / 0); }
+  100% { box-shadow: 0 0 0 0 oklch(1 0 0 / 0); }
+}
+.live-dot {
+  animation: pulse-ring 1.8s infinite;
+}
+
+/* Notification center motion */
+@keyframes pop {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+@keyframes notifPanel {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes notifItem {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* grain-position fix: force recompile */
+
+/* Reduce-motion — honours the Settings > Appearance toggle. Applied on the app
+   shell root; collapses every animation/transition app-wide without touching
+   individual components. */
+.motion-reduced *,
+.motion-reduced *::before,
+.motion-reduced *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* OS-level respect: when the platform asks for reduced motion, apply the same
+   damping UNLESS the user has explicitly opted back in. The layout projects
+   the store's reduceMotion choice as `motion-reduced` (add damping) or
+   `motion-opt-out` (explicit "keep motion" wins over the OS request). The
+   store SEEDS its default from the media query at first boot, so the toggle
+   stays fully authoritative afterwards. */
+@media (prefers-reduced-motion: reduce) {
+  html:not(.motion-reduced):not(.motion-opt-out) *,
+  html:not(.motion-reduced):not(.motion-opt-out) *::before,
+  html:not(.motion-reduced):not(.motion-opt-out) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Desktop app shell chrome (lg+) — the floating "device" frame sits directly
+   on the app's dark ambient ground (user request: no separate canvas layer,
+   no light background). The lighter bezel + hairline border still read as a
+   floating slab against the darker page background. Media-query-wrapped so
+   mobile/tablet keeps the edge-to-edge dark shell. */
+@media (min-width: 1024px) {
+  .desktop-frame {
+    background: oklch(0.155 0 0);
+    border: 1px solid oklch(1 0 0 / 0.08);
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.05),
+      0 30px 60px -18px oklch(0 0 0 / 0.4),
+      0 60px 120px -30px oklch(0 0 0 / 0.35);
+  }
+}
+
+/* UI scale — manual zoom from Settings → Appearance (1%–100%). zoom scales
+   every unit (rem, px, charts, text) together. The layout writes --ui-scale
+   on <html> from the saved percentage (100% = original size). */
+:root {
+  --ui-scale: 0.9;
+}
+html {
+  zoom: var(--ui-scale, 0.9);
+}
+
+/* Interface density — honours the Settings > Appearance segmented control.
+   Applied on <html> by the app shell from the persisted store value. Compact
+   scales the root font-size down so EVERY rem-based utility (spacing, radii,
+   type) tightens together — a real density mode, not per-component patches.
+   Also trims the global radius so cards read visually denser, not just smaller. */
+html.density-compact {
+  font-size: 15px;
+  --radius: 0.875rem;
+}
+
+/* Page transition (AppShell keyed main remount) */
+@keyframes fadeUp {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: none; }
+}
+
+/* ============================================================ */
+/* MY TOKENS                                                     */
+/* ------------------------------------------------------------ */
+/* Empty by design (ui-reset). Add your own colors, fonts,      */
+/* radii and spacing below. Nothing above this line may be      */
+/* edited — the legacy theme tokens keep _legacy reference      */
+/* faithful and the app bootable while pages are rebuilt.       */
+/* ============================================================ */
+
+/* ============================================================ */
+/* SKELETON SCAFFOLDING (ui-reset) — DELETE when pages are built */
+/* ------------------------------------------------------------ */
+/* The data-dump <pre> blocks in the route skeletons must never */
+/* widen the document on phones. This is scaffolding only —     */
+/* it pre-empts no design decision and can go with the dumps.   */
+/* ============================================================ */
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+}

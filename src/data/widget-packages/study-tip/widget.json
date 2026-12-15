@@ -1,0 +1,13 @@
+{
+	"id": "study-tip",
+	"type": "studyTip",
+	"package": "delta.widgets.custom",
+	"version": "1.0.0",
+	"data": {
+		"index": "07",
+		"total": "30",
+		"technique": "Active Recall",
+		"tip": "Close the book and write down everything you still remember. Retrieval effort — not re-reading — is what builds durable memory.",
+		"why": "Effortful recall strengthens the trace far more than passive review."
+	}
+}

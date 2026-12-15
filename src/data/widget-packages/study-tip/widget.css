@@ -1,0 +1,106 @@
+/* study-tip stylesheet — shipped UNPREFIXED; platform/widgets/css-scope
+   namespaces every rule under .dhw-study-tip at package load. Token-driven
+   (monochrome premium, matches the host glass design system) and structurally
+   unable to leak past the widget root. */
+
+.st-root {
+	display: flex;
+	height: 100%;
+	flex-direction: column;
+	padding: 4px 2px;
+}
+
+.st__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.st__glyph {
+	display: grid;
+	place-items: center;
+	width: 26px;
+	height: 26px;
+	flex: none;
+	border-radius: 9px;
+	border: 1px solid var(--border);
+	background: color-mix(in srgb, var(--card) 60%, transparent);
+	color: var(--foreground);
+	font-size: 12px;
+	line-height: 1;
+	transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.st-root:hover .st__glyph {
+	transform: rotate(90deg);
+}
+
+.st__counter {
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--muted-foreground);
+	font-variant-numeric: tabular-nums;
+}
+
+.st__of {
+	opacity: 0.55;
+	text-transform: none;
+	letter-spacing: 0.04em;
+}
+
+.st__technique {
+	margin: 14px 0 0;
+	font-family: var(--font-heading);
+	font-size: clamp(15px, 1.4vw, 19px);
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	line-height: 1.25;
+	color: var(--foreground);
+	text-wrap: balance;
+}
+
+.st__tip {
+	margin: 8px 0 0;
+	font-size: 12.5px;
+	line-height: 1.55;
+	color: color-mix(in srgb, var(--foreground) 86%, transparent);
+	display: -webkit-box;
+	-webkit-line-clamp: 4;
+	line-clamp: 4;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.st__why {
+	margin-top: auto;
+	padding-top: 10px;
+	border-top: 1px dashed color-mix(in srgb, var(--border) 85%, transparent);
+	font-size: 11px;
+	line-height: 1.5;
+	color: var(--muted-foreground);
+}
+
+.st__whyLabel {
+	display: inline-block;
+	margin-right: 6px;
+	font-size: 9.5px;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--foreground);
+	opacity: 0.7;
+}
+
+@media (min-width: 640px) {
+	.st__technique {
+		font-size: clamp(16px, 1.5vw, 21px);
+	}
+
+	.st__tip {
+		-webkit-line-clamp: 5;
+		line-clamp: 5;
+	}
+}

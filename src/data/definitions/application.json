@@ -1,0 +1,12 @@
+{
+  "$schema": "delta.application/1",
+  "id": "delta",
+  "name": "Project Delta",
+  "tagline": "Your personal education operating environment",
+  "version": "2.7.0",
+  "runtime": "1.0.0",
+  "runtimeRange": ">=1.0.0 <2.0.0",
+  "defaultTheme": "delta-mono-dark",
+  "storageNamespace": "delta",
+  "description": "A modular, declarative and extensible education workspace. Pages are JSON definitions, widgets are versioned packages, and every data domain flows through typed service contracts ready for the future local backend."
+}

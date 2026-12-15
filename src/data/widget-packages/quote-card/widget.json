@@ -1,0 +1,11 @@
+{
+	"id": "quote-card",
+	"type": "quoteCard",
+	"package": "delta.widgets.custom",
+	"version": "1.0.0",
+	"data": {
+		"tag": "Mindset",
+		"quote": "Discipline is choosing between what you want now and what you want most.",
+		"author": "Abraham Lincoln"
+	}
+}

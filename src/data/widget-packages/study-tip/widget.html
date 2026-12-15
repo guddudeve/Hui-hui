@@ -1,0 +1,20 @@
+<!--
+  study-tip — HTML template widget package (delta.widgets.custom).
+  Data context comes from widget.json `data`; every placeholder is substituted
+  with an HTML-escaped value and the whole fragment passes the platform
+  allowlist sanitizer before render. Styles live in widget.css, scoped under
+  .dhw-study-tip at load.
+
+  Only sanitizer-allowlisted elements are used (div/span/p/h3) — structural
+  tags like article/header/section are deliberately avoided because the
+  allowlist unwraps them (children survive, classes do not).
+-->
+<div class="st-root">
+	<div class="st__head">
+		<span class="st__glyph" aria-hidden="true">✦</span>
+		<span class="st__counter">Tip {{index}} <span class="st__of">of</span> {{total}}</span>
+	</div>
+	<h3 class="st__technique">{{technique}}</h3>
+	<p class="st__tip">{{tip}}</p>
+	<p class="st__why"><span class="st__whyLabel">Why it works</span>{{why}}</p>
+</div>

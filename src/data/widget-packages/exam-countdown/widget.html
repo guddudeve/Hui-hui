@@ -1,0 +1,16 @@
+<!--
+  exam-countdown — HTML template widget package (delta.widgets.custom).
+  Static declarative data (the package owns its numbers — no store access).
+  Substitution → sanitizer → namespaced CSS, same pipeline as quote-card.
+-->
+<div class="xcd-root">
+        <div class="xcd__head">
+                <span class="xcd__label">{{exam}}</span>
+                <span class="xcd__date">{{date}}</span>
+        </div>
+        <div class="xcd__days">
+                <span class="xcd__num">{{days}}</span>
+                <span class="xcd__unit">days left</span>
+        </div>
+        <p class="xcd__phase">{{phase}}</p>
+</div>
