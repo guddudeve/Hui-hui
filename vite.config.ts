@@ -13,6 +13,7 @@ export const ALIASES = {
 
 export default defineConfig(() => {
   return {
+    base: '/Hui-hui/',
     plugins: [
       solid(),
       tailwindcss(),
