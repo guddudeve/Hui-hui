@@ -33,9 +33,18 @@ export const TAB_ROUTES: Record<TabId, string> = {
 // Profile is the account destination (avatar / P) and stays out of the loop.
 export const NAV_TABS: TabId[] = ['home', 'learning', 'tests', 'notes', 'focus', 'analytics']
 
+// Remove the deployment prefix before matching app routes.
+export function routePathFromPathname(pathname: string, base = import.meta.env?.BASE_URL ?? '/'): string {
+  const basePath = base.replace(/\/+$/, '')
+  if (!basePath) return pathname
+  if (pathname === basePath) return '/'
+  return pathname.startsWith(`${basePath}/`) ? pathname.slice(basePath.length) : pathname
+}
+
 // pathname → TabId (null for unknown routes; trailing slashes tolerated).
 // /library is kept as a legacy alias for the merged /learning page.
-export function tabFromPath(pathname: string): TabId | null {
+export function tabFromPath(pathname: string, base = import.meta.env?.BASE_URL ?? '/'): TabId | null {
+  pathname = routePathFromPathname(pathname, base)
   const clean = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
   if (clean === '/library' || clean === '/notes' || clean === '/doubts') return 'learning'
   if (clean === '/analytics' || clean === '/focus') return 'home'

@@ -31,7 +31,7 @@ import { appStore } from '@/state/store'
 import { runAutoCloudSave } from '@/data/backup/cloud-snapshot'
 import { localContentPayload } from '@/data/content/local-content'
 import { setNavigator } from '@/lib/navigation'
-import { tabFromPath } from '@/lib/routes'
+import { routePathFromPathname, tabFromPath } from '@/lib/routes'
 import { setPageScrolled } from '@/state/page-scrolled.solid'
 
 // --- chrome ---
@@ -64,17 +64,18 @@ export default function Layout(props: { children?: JSX.Element }): JSX.Element {
   createEffect(
     () => location.pathname,
     (pathname) => {
-      const tab = tabFromPath(pathname)
+      const routePath = routePathFromPathname(pathname)
+      const tab = tabFromPath(routePath)
       if (tab && tab !== appStore.getState().activeTab) {
         appStore.getState().syncActiveTab(tab)
       }
-      if (pathname === '/notes') {
+      if (routePath === '/notes') {
         appStore.getState().setLibraryView('notes')
-      } else if (pathname === '/doubts') {
+      } else if (routePath === '/doubts') {
         appStore.getState().setLibraryView('doubts')
-      } else if (pathname === '/analytics') {
+      } else if (routePath === '/analytics') {
         appStore.getState().setDashboardView('analytics')
-      } else if (pathname === '/focus') {
+      } else if (routePath === '/focus') {
         appStore.getState().setDashboardView('focus')
       }
     },

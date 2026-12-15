@@ -16,16 +16,21 @@ export function setNavigator(fn: NavigateFn): void {
 }
 
 /** Original `$app/navigation` goto(path) — SPA navigation. */
-export function goto(path: string): void {
+export function goto(path: string, base = import.meta.env?.BASE_URL ?? '/'): void {
+  const resolvedPath = resolve(path, base)
   if (navigateFn === null) {
     // No router wired (e.g. very early boot) — hard navigate as a fallback.
-    if (typeof window !== 'undefined') window.location.assign(path)
+    if (typeof window !== 'undefined') window.location.assign(resolvedPath)
     return
   }
-  navigateFn(path)
+  navigateFn(resolvedPath)
 }
 
-/** Original `$app/paths` resolve(path) — paths are already route-rooted. */
-export function resolve(path: string): string {
-  return path
+/** Resolve a route-rooted path under Vite's deployment base. */
+export function resolve(path: string, base = import.meta.env?.BASE_URL ?? '/'): string {
+  const basePath = base.replace(/\/+$/, '')
+  if (!basePath || !path.startsWith('/') || path === basePath || path.startsWith(`${basePath}/`)) {
+    return path
+  }
+  return `${basePath}${path}`
 }

@@ -31,7 +31,7 @@ const routes = defineRoutes([
 ])
 
 /** Router 2.0: the instance is the provider; the layout is a render prop. */
-const Router = createRouter({ routes })
+const Router = createRouter({ routes, base: import.meta.env.BASE_URL })
 
 export default function App(): JSX.Element {
   return (
