@@ -155,3 +155,33 @@ test('buildChapterSkillGraph computes mastered, active, unlocked, and locked cha
   assert.ok(graph.edges.some((e) => e.fromId === 'phy-c3' && e.toId === 'phy-c6' && !e.unlocked))
 })
 
+test('buildChapterSkillGraph keeps alternative-prerequisite chapters locked until one prerequisite is mastered', () => {
+  const chapters = Array.from({ length: 5 }, (_, i) => ({
+    id: `phy-c${i + 1}`,
+    subjectId: 'physics' as const,
+    number: i + 1,
+    title: `Chapter ${i + 1}`,
+    topicCount: 1,
+    durationMin: 60,
+  }))
+  const videos = chapters.map((chapter) => ({
+    id: `${chapter.id}-v1`,
+    chapterId: chapter.id,
+    subjectId: 'physics' as const,
+    number: 1,
+    title: `${chapter.title} Intro`,
+    instructor: 'NV Sir',
+    durationSec: 600,
+  }))
+
+  const withNoPrerequisitesMastered = buildChapterSkillGraph('physics', chapters, videos, {})
+  const branch = withNoPrerequisitesMastered.nodes[4]!
+  assert.deepEqual(branch.prerequisiteIds, ['phy-c1', 'phy-c2'])
+  assert.equal(branch.status, 'locked')
+
+  const withOnePrerequisiteMastered = buildChapterSkillGraph('physics', chapters, videos, {
+    'phy-c2-v1': { fraction: 1, completed: true },
+  })
+  assert.equal(withOnePrerequisiteMastered.nodes[4]!.status, 'unlocked')
+})
+
